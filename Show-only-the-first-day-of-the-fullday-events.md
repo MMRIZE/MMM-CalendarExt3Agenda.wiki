@@ -8,7 +8,7 @@ eventPayload: (payload) => {
 			const newStartDate = new Date(+ev.startDate).setHours(0, 0, 0, 0)
 			ev.startDate = String(new Date(newStartDate).getTime())
 			ev.endDate = new Date(new Date(newStartDate).getTime()).setHours(23, 59, 59, 999)
-			ev.fullDayEvent
+			ev.fullDayEvent = false
 		}
 	}
 	return payload
