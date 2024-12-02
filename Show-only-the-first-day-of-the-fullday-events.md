@@ -5,9 +5,9 @@ eventPayload: (payload) => {
 	if (!Array.isArray(payload) || payload.length === 0) return payload
 	for (const ev of payload) {
 		if (ev.fullDayEvent === true) {
-			const newStartDate = new Date(+ev.startDate).setHours(0, 0, 0, 0)
-			ev.startDate = String(new Date(newStartDate).getTime())
-			ev.endDate = new Date(new Date(newStartDate).getTime()).setHours(23, 59, 59, 999)
+			const newStartDate = new Date(+ev.startDate)
+			ev.startDate = String(new Date(newStartDate).setHours(0, 0, 0, 0))
+			ev.endDate = String(new Date(newStartDate).setHours(23, 59, 59, 999))
 		}
 	}
 	return payload
